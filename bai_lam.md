@@ -1,8 +1,8 @@
 # Bài làm CinemaBox – Database + Backend
 
-Họ tên:
-Mã sinh viên:
-Lớp:
+Họ tên: NGUYỄN THỊ KIM LỆ
+Mã sinh viên:101012
+Lớp:CNTT4
 
 ## Pha 1 (không dùng AI)
 
