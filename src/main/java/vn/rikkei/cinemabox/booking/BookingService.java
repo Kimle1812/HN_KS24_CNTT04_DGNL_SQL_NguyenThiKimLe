@@ -1,0 +1,26 @@
+package vn.rikkei.cinemabox.booking;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import vn.rikkei.cinemabox.common.ResourceNotFoundException;
+
+/**
+ * Mẫu tầng service: đọc dữ liệu trong transaction và chuyển sang DTO ngay tại đây
+ * (open-in-view=false nên quan hệ LAZY chỉ đọc được bên trong transaction).
+ */
+@Service
+@Transactional(readOnly = true)
+public class BookingService {
+
+    private final BookingRepository bookingRepository;
+
+    public BookingService(BookingRepository bookingRepository) {
+        this.bookingRepository = bookingRepository;
+    }
+
+    public BookingDetailResponse getById(Long id) {
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy vé id=" + id));
+        return BookingDetailResponse.from(booking);
+    }
+}

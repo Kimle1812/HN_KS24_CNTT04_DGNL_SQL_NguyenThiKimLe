@@ -4,11 +4,10 @@ SELECT b.id AS booking_id,
        c.full_name AS full_name,
        c.email AS email,
        m.title AS title,
-       b.created_at AS created_at,
-
+       b.created_at AS created_at
 FROM bookings b
          JOIN customers c ON c.id = b.customer_id
          JOIN showtimes s ON s.id = b.showtime_id
          JOIN movies m ON m.id = s.movie_id
 WHERE b.status = 'CANCELLED'
-ORDER BY s.start_time DESC ;
+ORDER BY b.created_at DESC ;
